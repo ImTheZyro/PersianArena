@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PersianArena | Minecraft PvP SMP</title>
+<meta name="description" content="Welcome to PersianArena Minecraft PvP SMP. Fight, survive and dominate.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Vazirmatn:wght@400;600;800&display=swap');
+
+:root {
+  --red: #ff2424;
+  --darkred: #9e1010;
+  --bg: #080808;
+  --card: #111111;
+  --white: #f5f5f5;
+  --gray: #999999;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Vazirmatn', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 20%, #4b090930, transparent 50%),
+    linear-gradient(#ffffff04 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff04 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
+  z-index: -1;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  border-bottom: 1px solid #ffffff12;
+  background: #080808e8;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-family: Orbitron, sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+}
+
+.logo span {
+  color: var(--red);
+}
+
+nav a {
+  color: #aaa;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 14px;
+  transition: .2s;
+}
+
+nav a:hover {
+  color: var(--red);
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 70px 20px;
+  position: relative;
+  background:
+    linear-gradient(180deg, #08080844, #080808),
+    radial-gradient(ellipse at center, #7c101044, transparent 65%);
+}
+
+.hero-content {
+  max-width: 850px;
+}
+
+.tag {
+  display: inline-block;
+  color: var(--red);
+  border: 1px solid #ff242455;
+  padding: 8px 20px;
+  border-radius: 5px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(38px, 7vw, 76px);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  text-shadow: 0 0 35px #ff242433;
+}
+
+h1 span {
+  color: var(--red);
+}
+
+.hero p {
+  color: var(--gray);
+  font-size: 17px;
+  margin-bottom: 35px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 5px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: .25s;
+  border: 1px solid var(--red);
+}
+
+.btn-primary {
+  background: var(--red);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #c80000;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  color: white;
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: #ff242415;
+  transform: translateY(-3px);
+}
+
+section {
+  padding: 85px 8%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title h2 {
+  font-family: Orbitron, sans-serif;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.section-title h2 span {
+  color: var(--red);
+}
+
+.section-title p {
+  color: var(--gray);
+}
+
+.server-box {
+  max-width: 700px;
+  margin: auto;
+  padding: 30px;
+  border: 1px solid #ff242433;
+  background: linear-gradient(145deg, #171717, #0c0c0c);
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 40px #ff24240b;
+}
+
+.server-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #777;
+}
+
+.ip {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(18px, 4vw, 28px);
+  margin-bottom: 25px;
+  word-break: break-word;
+}
+
+.ip span {
+  color: var(--red);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  padding: 30px;
+  background: var(--card);
+  border: 1px solid #ffffff12;
+  border-radius: 8px;
+  transition: .3s;
+}
+
+.card:hover {
+  border-color: #ff242455;
+  transform: translateY(-5px);
+}
+
+.card .icon {
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  color: var(--red);
+}
+
+.card p {
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.rules {
+  max-width: 750px;
+  margin: auto;
+}
+
+.rule {
+  padding: 18px 20px;
+  background: #111;
+  border-left: 3px solid var(--red);
+  margin-bottom: 12px;
+  color: #ccc;
+  border-radius: 4px;
+}
+
+.join {
+  text-align: center;
+  background: radial-gradient(ellipse at center, #57090933, transparent 70%);
+}
+
+.join h2 {
+  font-family: Orbitron, sans-serif;
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.join h2 span {
+  color: var(--red);
+}
+
+.join p {
+  color: var(--gray);
+  margin-bottom: 30px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 1px solid #ffffff12;
+  color: #777;
+  font-size: 13px;
+}
+
+footer span {
+  color: var(--red);
+}
+
+@media(max-width: 600px) {
+  nav {
+    padding: 18px 5%;
+  }
+
+  nav a {
+    margin-left: 10px;
+    font-size: 12px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  section {
+    padding: 60px 5%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">PERSIAN<span>ARENA</span></div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#rules">Rules</a>
+    <a href="#join">Join</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">MINECRAFT JAVA • PVP SMP</div>
+    <h1>PERSIAN<span>ARENA</span></h1>
+    <p>Fight. Survive. Dominate.<br>The ultimate Persian PvP SMP experience.</p>
+    <div class="buttons">
+      <a href="#server" class="btn btn-primary">JOIN THE SERVER</a>
+      <a href="#features" class="btn btn-outline">EXPLORE FEATURES</a>
+    </div>
+  </div>
+</header>
+
+<section id="server">
+  <div class="section-title">
+    <h2>JOIN THE <span>ARENA</span></h2>
+    <p>Your adventure starts here.</p>
+  </div>
+
+  <div class="server-box">
+    <div class="server-status">
+      <span class="dot"></span>
+      Server IP
+    </div>
+
+    <div class="ip">
+      <span id="serverip">YOUR-SERVER-IP</span>
+    </div>
+
+    <button class="btn btn-primary" onclick="copyIP()">
+      COPY SERVER IP
+    </button>
+
+    <p id="copymsg" style="margin-top:15px;color:#999;font-size:13px;"></p>
+    <p style="margin-top:20px;color:#777;font-size:13px;">
+      Minecraft Java Edition
+    </p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-title">
+    <h2>SERVER <span>FEATURES</span></h2>
+    <p>Built for competitive players.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">⚔️</div>
+      <h3>PvP Combat</h3>
+      <p>Challenge other players and prove your strength in the arena.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💎</div>
+      <h3>Diamond Economy</h3>
+      <p>Trade, earn diamonds and build your own fortune.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🔥</div>
+      <h3>KillStreak</h3>
+      <p>Get consecutive kills, increase your streak and earn rewards.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🏆</div>
+      <h3>Competitive SMP</h3>
+      <p>Survive, build your reputation and become a legend.</p>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="section-title">
+    <h2>SERVER <span>RULES</span></h2>
+    <p>Respect the rules. Respect the arena.</p>
+  </div>
+
+  <div class="rules">
+    <div class="rule">01 — No cheating or hacked clients.</div>
+    <div class="rule">02 — No exploiting server bugs.</div>
+    <div class="rule">03 — Respect players and staff.</div>
+    <div class="rule">04 — No spam or advertising.</div>
+    <div class="rule">05 — Follow staff instructions.</div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <h2>READY TO <span>FIGHT?</span></h2>
+  <p>Join PersianArena and make your name legendary.</p>
+
+  <div class="buttons">
+    <a href="#server" class="btn btn-primary">JOIN NOW</a>
+    <a href="https://discord.com/" target="_blank" class="btn btn-outline">DISCORD</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 <span>PERSIANARENA</span> — All Rights Reserved.
+  <br><br>
+  Minecraft is a trademark of Mojang Studios.
+</footer>
+
+<script>
+function copyIP() {
+  const ip = document.getElementById("serverip").textContent.trim();
+  navigator.clipboard.writeText(ip).then(() => {
+    document.getElementById("copymsg").textContent = "Server IP copied!";
+  }).catch(() => {
+    document.getElementById("copymsg").textContent = "Copy failed. Please copy the IP manually.";
+  });
+}
+</script>
+
+</body>
+</html>
