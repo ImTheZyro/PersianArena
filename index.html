@@ -5,13 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PersianArena | Minecraft PvP SMP</title>
-<meta name="description" content="Welcome to PersianArena Minecraft PvP SMP. Fight, survive and dominate.">
+<meta name="description" content="Join PersianArena Minecraft PvP SMP. Fight, survive and dominate.">
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Vazirmatn:wght@400;600;800&display=swap');
 
 :root {
   --red: #ff2424;
-  --darkred: #9e1010;
+  --darkred: #8b0000;
   --bg: #080808;
   --card: #111111;
   --white: #f5f5f5;
@@ -74,9 +75,8 @@ nav {
 nav a {
   color: #aaa;
   text-decoration: none;
-  margin-left: 25px;
+  margin-left: 20px;
   font-size: 14px;
-  transition: .2s;
 }
 
 nav a:hover {
@@ -90,7 +90,6 @@ nav a:hover {
   justify-content: center;
   text-align: center;
   padding: 70px 20px;
-  position: relative;
   background:
     linear-gradient(180deg, #08080844, #080808),
     radial-gradient(ellipse at center, #7c101044, transparent 65%);
@@ -146,6 +145,7 @@ h1 span {
   cursor: pointer;
   transition: .25s;
   border: 1px solid var(--red);
+  font-family: inherit;
 }
 
 .btn-primary {
@@ -220,7 +220,7 @@ section {
 
 .ip {
   font-family: Orbitron, sans-serif;
-  font-size: clamp(18px, 4vw, 28px);
+  font-size: clamp(15px, 3vw, 25px);
   margin-bottom: 25px;
   word-break: break-word;
 }
@@ -316,12 +316,12 @@ footer span {
   }
 
   nav a {
-    margin-left: 10px;
-    font-size: 12px;
+    margin-left: 8px;
+    font-size: 11px;
   }
 
   .logo {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   section {
@@ -364,11 +364,11 @@ footer span {
   <div class="server-box">
     <div class="server-status">
       <span class="dot"></span>
-      Server IP
+      Minecraft Java Server
     </div>
 
     <div class="ip">
-      <span id="serverip">YOUR-SERVER-IP</span>
+      <span id="serverip">immrsobhan-srv-persianarena.play.mihancraft.com:25566</span>
     </div>
 
     <button class="btn btn-primary" onclick="copyIP()">
@@ -376,8 +376,9 @@ footer span {
     </button>
 
     <p id="copymsg" style="margin-top:15px;color:#999;font-size:13px;"></p>
+
     <p style="margin-top:20px;color:#777;font-size:13px;">
-      Minecraft Java Edition
+      Java Edition • PvP SMP
     </p>
   </div>
 </section>
@@ -436,7 +437,7 @@ footer span {
 
   <div class="buttons">
     <a href="#server" class="btn btn-primary">JOIN NOW</a>
-    <a href="https://discord.com/" target="_blank" class="btn btn-outline">DISCORD</a>
+    <a href="https://discord.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">DISCORD</a>
   </div>
 </section>
 
@@ -447,13 +448,19 @@ footer span {
 </footer>
 
 <script>
-function copyIP() {
-  const ip = document.getElementById("serverip").textContent.trim();
-  navigator.clipboard.writeText(ip).then(() => {
-    document.getElementById("copymsg").textContent = "Server IP copied!";
-  }).catch(() => {
-    document.getElementById("copymsg").textContent = "Copy failed. Please copy the IP manually.";
-  });
+const SERVER_IP = "immrsobhan-srv-persianarena.play.mihancraft.com:25566";
+
+async function copyIP() {
+  const message = document.getElementById("copymsg");
+
+  try {
+    await navigator.clipboard.writeText(SERVER_IP);
+    message.textContent = "✓ Server IP copied successfully!";
+    message.style.color = "#55ff88";
+  } catch (error) {
+    message.textContent = "Copy failed. Please copy manually: " + SERVER_IP;
+    message.style.color = "#ff5555";
+  }
 }
 </script>
 
